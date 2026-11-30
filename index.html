@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGS - Serviços Gerais & Soluções | Presidente Figueiredo e Regiões</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#060B18',
+                            navy: '#0B162C',
+                            card: '#0E1C36',
+                            surface: '#152747',
+                            orange: '#FF6A00',
+                            orangeHover: '#FF7E1A',
+                            amber: '#FFB020',
+                            blue: '#0099FF',
+                            sky: '#38BDF8',
+                            blueDark: '#0066CC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #060B18;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(0, 153, 255, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 16%, rgba(255, 106, 0, 0.14), transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08), transparent 45%);
+            color: #F8FAFC;
+        }
+        
+        .glow-orange {
+            box-shadow: 0 10px 28px -6px rgba(255, 106, 0, 0.35);
+        }
+
+        .glow-blue {
+            box-shadow: 0 10px 28px -6px rgba(0, 153, 255, 0.25);
+        }
+
+        .card-friendly {
+            background: linear-gradient(160deg, rgba(14, 28, 54, 0.96) 0%, rgba(10, 20, 40, 0.98) 100%);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card-friendly:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(0, 153, 255, 0.24), 0 8px 20px -10px rgba(255, 106, 0, 0.18);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060B18;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #152747;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0099FF;
+        }
+
+        .drawer-slide {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-orange selection:text-white pb-28 md:pb-0">
+
+    <!-- Barra de aviso simpática de atendimento -->
+    <div class="bg-gradient-to-r from-brand-blueDark via-brand-blue to-brand-orange text-white text-xs md:text-sm font-semibold text-center py-2.5 px-4 shadow-md flex items-center justify-center gap-2">
+        <span>Atendimento acolhedor em <strong>Presidente Figueiredo e regiões</strong> — monte seu orçamento com tranquilidade</span>
+    </div>
+
+    <!-- Header / Navbar Fixa -->
+    <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-sky-500/20 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Nome da Empresa em Texto Limpo (Sem Quadrado/Caixa em Volta) -->
+            <a href="#" class="flex flex-col py-1">
+                <span class="text-2xl sm:text-3xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-sky to-brand-amber leading-none">SGS</span>
+                <span class="text-[11px] font-bold text-brand-orange uppercase tracking-wider mt-1">Serviços Gerais & Soluções</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#servicos" class="hover:text-brand-sky transition-colors">Serviços</a>
+                <a href="#diferenciais" class="hover:text-brand-amber transition-colors">Nosso Jeito</a>
+                <a href="#contato" class="hover:text-brand-orange transition-colors">Contatos</a>
+            </nav>
+
+            <!-- Botões Rápidos Header & Carrinho -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCartDrawer()" class="relative bg-brand-navy hover:bg-brand-surface text-white font-bold p-3 rounded-xl border border-sky-400/30 transition-all flex items-center gap-2 glow-blue">
+                    <i class="fa-solid fa-cart-shopping text-brand-amber"></i>
+                    <span class="hidden sm:inline text-xs font-semibold">Meu Orçamento</span>
+                    <span id="cart-badge-count" class="bg-gradient-to-r from-brand-orange to-brand-amber text-slate-950 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+
+                <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20da%20SGS%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20em%20Presidente%20Figueiredo%20e%20regi%C3%B5es." target="_blank" 
+                   class="hidden md:inline-flex items-center gap-2 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl text-xs shadow-lg transition-all transform hover:scale-105">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Orçamento no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Apresentação Principal (Hero) -->
+    <section class="relative overflow-hidden pt-12 pb-12 md:pt-16 md:pb-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+            
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-sky bg-brand-blue/15 px-4 py-1.5 rounded-full border border-sky-400/30 mb-4">
+                Presidente Figueiredo e regiões
+            </span>
+
+            <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight">
+                SGS <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-sky via-brand-blue to-brand-amber">SERVIÇOS GERAIS</span> & SOLUÇÕES
+            </h1>
+            
+            <p class="mt-5 text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                Soluções práticas, caprichadas e de confiança para o seu dia a dia, sítio, comércio ou residência em <strong class="text-brand-amber">Presidente Figueiredo e regiões</strong>. Escolha um ou mais serviços e peça seu orçamento com facilidade.
+            </p>
+
+            <!-- Tags Amigáveis -->
+            <div class="flex flex-wrap justify-center gap-2.5 mt-7 text-xs sm:text-sm font-semibold">
+                <span class="px-3.5 py-1.5 rounded-xl bg-brand-navy/90 text-brand-sky border border-sky-400/25">Atendimento Próximo e Atencioso</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-brand-navy/90 text-brand-amber border border-amber-400/25">Vários Serviços no Mesmo Pedido</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-brand-navy/90 text-slate-200 border border-slate-700">Resposta Rápida no WhatsApp</span>
+            </div>
+
+            <!-- Botões de Chamada Principal -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#servicos" 
+                   class="w-full sm:w-auto bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-4 px-8 rounded-xl text-base shadow-xl glow-orange flex items-center justify-center gap-3 transition-all transform hover:scale-105">
+                    <i class="fa-solid fa-list-check text-lg"></i>
+                    <span>Explorar Serviços</span>
+                </a>
+                <button onclick="toggleCartDrawer()"
+                   class="w-full sm:w-auto bg-brand-navy hover:bg-brand-surface text-white border border-sky-400/35 font-bold py-4 px-7 rounded-xl text-base flex items-center justify-center gap-2.5 transition-all">
+                    <i class="fa-solid fa-cart-shopping text-brand-sky"></i>
+                    <span>Solicitar Orçamento em Lista</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Catálogo Direto de Serviços -->
+    <section id="servicos" class="py-14 bg-brand-navy/55 border-t border-sky-500/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-amber text-xs font-bold uppercase tracking-widest bg-brand-orange/15 px-3.5 py-1 rounded-full border border-amber-400/30">
+                    Como Podemos Ajudar Hoje
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-3">
+                    Nossos Serviços
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2">
+                    Veja como cada serviço facilita a sua rotina. Você pode chamar direto no WhatsApp ou adicionar vários ao carrinho para enviar tudo junto.
+                </p>
+            </div>
+
+            <!-- Lista de Serviços -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Serviço 1: Motosserra e Roçadeira -->
+                <div class="card-friendly rounded-2xl p-6 border border-sky-500/20 hover:border-brand-amber flex flex-col justify-between space-y-5">
+                    <div class="space-y-2.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-amber bg-brand-orange/10 px-2.5 py-1 rounded-lg border border-amber-400/20">
+                            <span>Ferramentas a Combustão</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">
+                            Manutenção de motosserra e roçadeira
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Deixa suas ferramentas prontas para trabalhar sem dor de cabeça no meio do serviço. Fazemos revisão, regulagem de carburador, afiação e reparos para você ganhar tempo e segurança no dia a dia.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                        <button onclick="addToCart('Manutenção de motosserra e roçadeira')" 
+                                class="flex-1 bg-brand-surface hover:bg-sky-900/60 text-white border border-sky-400/30 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-cart-plus text-brand-sky"></i>
+                            <span>Adicionar ao Carrinho</span>
+                        </button>
+                        <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Manuten%C3%A7%C3%A3o%20de%20motosserra%20e%20ro%C3%A7adeira%20em%20Presidente%20Figueiredo%20e%20regi%C3%A3o." target="_blank" 
+                           class="flex-1 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Orçamento no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Serviço 2: Grupos Geradores -->
+                <div class="card-friendly rounded-2xl p-6 border border-sky-500/20 hover:border-brand-sky flex flex-col justify-between space-y-5">
+                    <div class="space-y-2.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-sky bg-brand-blue/15 px-2.5 py-1 rounded-lg border border-sky-400/25">
+                            <span>Energia de Apoio</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">
+                            Manutenção em grupos geradores
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Mais tranquilidade quando a energia falha. Cuidamos de revisão preventiva, ajustes e reparos em geradores para ajudar sua casa, pousada ou comércio a manter o funcionamento sem imprevistos.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                        <button onclick="addToCart('Manutenção em grupos geradores')" 
+                                class="flex-1 bg-brand-surface hover:bg-sky-900/60 text-white border border-sky-400/30 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-cart-plus text-brand-sky"></i>
+                            <span>Adicionar ao Carrinho</span>
+                        </button>
+                        <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Manuten%C3%A7%C3%A3o%20em%20grupos%20geradores%20em%20Presidente%20Figueiredo%20e%20regi%C3%A3o." target="_blank" 
+                           class="flex-1 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Orçamento no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Serviço 3: Serviço Elétrico -->
+                <div class="card-friendly rounded-2xl p-6 border border-sky-500/20 hover:border-brand-amber flex flex-col justify-between space-y-5">
+                    <div class="space-y-2.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-amber bg-brand-orange/10 px-2.5 py-1 rounded-lg border border-amber-400/20">
+                            <span>Segurança e Praticidade</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">
+                            Serviço elétrico
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Instalação de tomadas, luminárias, chuveiros, ventiladores, quadros de disjuntores e resolução de falhas elétricas. Um apoio seguro para deixar tudo funcionando bem e sem riscos.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                        <button onclick="addToCart('Serviço elétrico')" 
+                                class="flex-1 bg-brand-surface hover:bg-sky-900/60 text-white border border-sky-400/30 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-cart-plus text-brand-sky"></i>
+                            <span>Adicionar ao Carrinho</span>
+                        </button>
+                        <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Servi%C3%A7o%20el%C3%A9trico%20em%20Presidente%20Figueiredo%20e%20regi%C3%A3o." target="_blank" 
+                           class="flex-1 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Orçamento no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Serviço 4: Limpeza e Roçagem -->
+                <div class="card-friendly rounded-2xl p-6 border border-sky-500/20 hover:border-brand-sky flex flex-col justify-between space-y-5">
+                    <div class="space-y-2.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-sky bg-brand-blue/15 px-2.5 py-1 rounded-lg border border-sky-400/25">
+                            <span>Áreas Externas e Terrenos</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">
+                            Serviço de limpeza e roçagem
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Ideal para manter quintais, lotes, sítios e acessos limpos, organizados e agradáveis. Ajuda a evitar mato alto, facilita a circulação e deixa o espaço muito mais cuidado.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                        <button onclick="addToCart('Serviço de limpeza e roçagem')" 
+                                class="flex-1 bg-brand-surface hover:bg-sky-900/60 text-white border border-sky-400/30 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-cart-plus text-brand-sky"></i>
+                            <span>Adicionar ao Carrinho</span>
+                        </button>
+                        <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Servi%C3%A7o%20de%20limpeza%20e%20ro%C3%A7agem%20em%20Presidente%20Figueiredo%20e%20regi%C3%A3o." target="_blank" 
+                           class="flex-1 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Orçamento no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Serviço 5: Forros -->
+                <div class="card-friendly rounded-2xl p-6 border border-sky-500/20 hover:border-brand-amber flex flex-col justify-between space-y-5">
+                    <div class="space-y-2.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-amber bg-brand-orange/10 px-2.5 py-1 rounded-lg border border-amber-400/20">
+                            <span>Conforto Térmico e Visual</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">
+                            Forros
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Instalação e manutenção de forros que deixam os ambientes mais bonitos, aconchegantes e protegidos. Uma melhoria prática que transforma o visual e o conforto de qualquer cômodo.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                        <button onclick="addToCart('Forros')" 
+                                class="flex-1 bg-brand-surface hover:bg-sky-900/60 text-white border border-sky-400/30 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-cart-plus text-brand-sky"></i>
+                            <span>Adicionar ao Carrinho</span>
+                        </button>
+                        <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Forros%20em%20Presidente%20Figueiredo%20e%20regi%C3%A3o." target="_blank" 
+                           class="flex-1 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Orçamento no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Serviço 6: Pintura -->
+                <div class="card-friendly rounded-2xl p-6 border border-sky-500/20 hover:border-brand-sky flex flex-col justify-between space-y-5">
+                    <div class="space-y-2.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-sky bg-brand-blue/15 px-2.5 py-1 rounded-lg border border-sky-400/25">
+                            <span>Renovação e Acabamento</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">
+                            Pintura
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Renova paredes, fachadas, muros e ambientes com cuidado nos detalhes e bom acabamento. Perfeita para dar cara nova ao imóvel, valorizar o espaço e trazer sensação de limpeza.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                        <button onclick="addToCart('Pintura')" 
+                                class="flex-1 bg-brand-surface hover:bg-sky-900/60 text-white border border-sky-400/30 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-cart-plus text-brand-sky"></i>
+                            <span>Adicionar ao Carrinho</span>
+                        </button>
+                        <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Pintura%20em%20Presidente%20Figueiredo%20e%20regi%C3%A3o." target="_blank" 
+                           class="flex-1 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Orçamento no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Drawer / Modal do Carrinho de Orçamentos -->
+    <div id="cart-overlay" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/75 z-50 hidden backdrop-blur-sm transition-opacity"></div>
+    
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-brand-navy z-50 border-l border-sky-500/25 flex flex-col justify-between translate-x-full drawer-slide shadow-2xl">
+        
+        <!-- Header do Carrinho -->
+        <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-brand-card">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-cart-shopping text-brand-amber text-xl"></i>
+                <div>
+                    <h3 class="text-lg font-extrabold text-white leading-tight">Seu Carrinho de Serviços</h3>
+                    <p class="text-[11px] text-brand-sky">Presidente Figueiredo e regiões</p>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer()" aria-label="Fechar carrinho" class="text-slate-400 hover:text-white text-xl p-2 rounded-lg hover:bg-slate-800 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Conteúdo / Lista de Itens -->
+        <div class="p-6 flex-1 overflow-y-auto space-y-5">
+            <div id="cart-empty-message" class="text-center py-10 text-slate-300 bg-brand-card/60 rounded-2xl border border-slate-800 px-4">
+                <i class="fa-solid fa-basket-shopping text-3xl mb-3 text-brand-sky"></i>
+                <p class="text-sm font-bold text-white">Seu carrinho ainda está vazio</p>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Clique em "Adicionar ao Carrinho" nos serviços que você precisa para montar uma mensagem completa no WhatsApp.</p>
+            </div>
+
+            <ul id="cart-items-list" class="space-y-3">
+                <!-- Itens inseridos dinamicamente pelo JavaScript -->
+            </ul>
+
+            <!-- Campo Opcional de Bairro/Comunidade ou Observação -->
+            <div class="bg-brand-card p-4 rounded-2xl border border-sky-500/20 space-y-3">
+                <label for="cart-location-note" class="block text-xs font-bold text-brand-sky uppercase tracking-wider">
+                    Bairro, comunidade ou observação (opcional)
+                </label>
+                <textarea id="cart-location-note" rows="3" placeholder="Ex.: Bairro Centro ou Ramal / Comunidade em Presidente Figueiredo, detalhes do serviço ou melhor horário..."
+                          class="w-full bg-brand-dark text-white text-xs sm:text-sm rounded-xl p-3 border border-slate-700 focus:border-brand-amber focus:outline-none placeholder:text-slate-500 resize-none"></textarea>
+            </div>
+        </div>
+
+        <!-- Rodapé do Carrinho com Ação para WhatsApp -->
+        <div class="p-6 border-t border-slate-800 bg-brand-card space-y-3">
+            <div class="flex justify-between items-center text-xs text-slate-300">
+                <span>Serviços selecionados:</span>
+                <span id="cart-total-count" class="font-extrabold text-brand-amber text-sm">0</span>
+            </div>
+
+            <button onclick="sendCartToWhatsApp()" id="btn-send-whatsapp" disabled
+                    class="w-full bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-slate-950 font-extrabold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-lg glow-orange">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Orçamento no WhatsApp</span>
+            </button>
+
+            <button onclick="clearCart()" class="w-full text-xs text-slate-400 hover:text-amber-300 py-1 transition-colors">
+                Limpar carrinho
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-50 bg-gradient-to-r from-brand-blueDark to-brand-blue text-white px-5 py-3 rounded-xl shadow-2xl font-semibold text-xs opacity-0 transition-opacity pointer-events-none flex items-center gap-2 border border-sky-300/30">
+        <i class="fa-solid fa-circle-check text-brand-amber"></i>
+        <span id="toast-text">Serviço adicionado ao carrinho!</span>
+    </div>
+
+    <!-- Diferenciais SGS -->
+    <section id="diferenciais" class="py-12 bg-brand-dark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-brand-navy via-brand-card to-brand-navy border border-sky-500/20 rounded-2xl p-6 sm:p-8">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white text-center mb-6">Por que escolher a SGS?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                    <div class="p-4 rounded-xl bg-brand-dark/50 border border-slate-800">
+                        <h4 class="text-brand-amber font-bold text-sm">Cuidado e Compromisso</h4>
+                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">Fazemos cada serviço com atenção aos detalhes e respeito ao seu espaço.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-dark/50 border border-slate-800">
+                        <h4 class="text-brand-sky font-bold text-sm">Presidente Figueiredo e regiões</h4>
+                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">Atendimento próximo e prático para facilitar o seu dia a dia na região.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-dark/50 border border-slate-800">
+                        <h4 class="text-brand-amber font-bold text-sm">Solicitar Orçamento Simples</h4>
+                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">Tire suas dúvidas e peça seu orçamento direto pelo WhatsApp sem complicação.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé & Contatos Completos -->
+    <footer id="contato" class="bg-brand-navy border-t border-sky-500/20 pt-12 pb-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                
+                <!-- Bloco Marca e Região -->
+                <div class="space-y-4">
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-sky to-brand-amber tracking-wider">SGS</span>
+                        <span class="text-xs font-bold text-brand-orange uppercase">Serviços Gerais & Soluções</span>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Atendimento prestado em <strong class="text-white">Presidente Figueiredo e regiões</strong>. Fale com a gente pelo WhatsApp principal ou por nossos outros telefones e canais oficiais.
+                    </p>
+                    <div class="pt-1">
+                        <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20SGS%20em%20Presidente%20Figueiredo%20e%20regi%C3%B5es." target="_blank"
+                           class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl text-xs transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Solicitar Orçamento</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bloco de Telefones e Contatos Obrigatórios -->
+                <div class="space-y-3 bg-brand-card p-6 rounded-2xl border border-sky-500/20">
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-brand-amber mb-2">
+                        Telefones & Canais de Contato
+                    </h4>
+                    
+                    <a href="https://wa.me/5592999986258?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20em%20Presidente%20Figueiredo%20e%20regi%C3%B5es." target="_blank" class="flex items-center gap-3 text-slate-100 hover:text-brand-amber transition-colors text-sm font-semibold">
+                        <i class="fa-brands fa-whatsapp text-lg text-brand-amber w-5"></i>
+                        <span>+55 92 99998-6258 <span class="text-xs text-brand-sky font-normal">(WhatsApp principal)</span></span>
+                    </a>
+
+                    <a href="tel:+559292285518" class="flex items-center gap-3 text-slate-200 hover:text-brand-sky transition-colors text-sm font-semibold">
+                        <i class="fa-solid fa-phone text-base text-brand-sky w-5"></i>
+                        <span>+55 92 9228-5518</span>
+                    </a>
+
+                    <a href="tel:+559284551820" class="flex items-center gap-3 text-slate-200 hover:text-brand-sky transition-colors text-sm font-semibold">
+                        <i class="fa-solid fa-phone text-base text-brand-sky w-5"></i>
+                        <span>+55 92 8455-1820</span>
+                    </a>
+
+                    <a href="mailto:sgscontato26@gmail.com" class="flex items-center gap-3 text-slate-300 hover:text-brand-amber transition-colors text-sm pt-2 border-t border-slate-800">
+                        <i class="fa-regular fa-envelope text-lg text-brand-amber w-5"></i>
+                        <span>sgscontato26@gmail.com</span>
+                    </a>
+
+                    <a href="https://instagram.com/sgs.servicos.em.gerais" target="_blank" class="flex items-center gap-3 text-slate-300 hover:text-brand-sky transition-colors text-sm">
+                        <i class="fa-brands fa-instagram text-lg text-brand-sky w-5"></i>
+                        <span>sgs.servicos.em.gerais</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Direitos autorais -->
+            <div class="border-t border-slate-800/80 pt-6 text-center text-xs text-slate-400">
+                <p>&copy; 2026 SGS - Serviços Gerais & Soluções. Presidente Figueiredo e regiões.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante de Atalho do Carrinho -->
+    <button onclick="toggleCartDrawer()" 
+            aria-label="Abrir Carrinho de Orçamentos"
+            class="fixed bottom-6 right-6 z-40 bg-gradient-to-r from-brand-orange to-brand-amber hover:from-brand-orangeHover hover:to-amber-400 text-slate-950 w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition-transform relative glow-orange">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="floating-cart-badge" class="absolute -top-1 -right-1 bg-brand-blue text-white text-xs font-black w-6 h-6 rounded-full border-2 border-brand-dark flex items-center justify-center">0</span>
+    </button>
+
+    <!-- Barra Fixa Mobile para Abrir Carrinho -->
+    <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-brand-dark/95 border-t border-sky-500/20 backdrop-blur-md p-3 flex gap-2">
+        <button onclick="toggleCartDrawer()"
+           class="flex-1 bg-gradient-to-r from-brand-orange to-brand-amber text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg">
+            <i class="fa-solid fa-cart-shopping text-sm"></i>
+            <span>Ver Carrinho (<span id="mobile-cart-count">0</span>)</span>
+        </button>
+    </div>
+
+    <!-- Script de Gerenciamento do Carrinho e Mensagem WhatsApp -->
+    <script>
+        let cart = [];
+
+        function addToCart(serviceName) {
+            if (!cart.includes(serviceName)) {
+                cart.push(serviceName);
+                updateCartUI();
+                showToast(`"${serviceName}" foi adicionado ao seu carrinho.`);
+            } else {
+                showToast(`"${serviceName}" já está na sua lista de orçamento.`);
+            }
+        }
+
+        function removeFromCart(serviceName) {
+            cart = cart.filter(item => item !== serviceName);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            const noteInput = document.getElementById('cart-location-note');
+            if (noteInput) noteInput.value = '';
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.length;
+            
+            document.getElementById('cart-badge-count').innerText = count;
+            document.getElementById('floating-cart-badge').innerText = count;
+            document.getElementById('mobile-cart-count').innerText = count;
+            document.getElementById('cart-total-count').innerText = count;
+
+            const cartList = document.getElementById('cart-items-list');
+            const emptyMsg = document.getElementById('cart-empty-message');
+            const btnSend = document.getElementById('btn-send-whatsapp');
+
+            cartList.innerHTML = '';
+
+            if (count === 0) {
+                emptyMsg.classList.remove('hidden');
+                btnSend.disabled = true;
+            } else {
+                emptyMsg.classList.add('hidden');
+                btnSend.disabled = false;
+
+                cart.forEach(service => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-center justify-between p-3.5 bg-brand-card rounded-xl border border-sky-500/20 text-sm font-semibold text-slate-100";
+                    li.innerHTML = `
+                        <span class="pr-2">${service}</span>
+                        <button onclick="removeFromCart('${service}')" aria-label="Remover ${service}" class="text-slate-400 hover:text-amber-400 p-1.5 rounded-lg hover:bg-slate-800 transition-colors">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    `;
+                    cartList.appendChild(li);
+                });
+            }
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = message;
+            toast.classList.remove('opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        function sendCartToWhatsApp() {
+            if (cart.length === 0) return;
+
+            const phone = "5592999986258";
+            const noteInput = document.getElementById('cart-location-note');
+            const locationNote = noteInput ? noteInput.value.trim() : "";
+
+            let message = "Olá, equipe da SGS - Serviços Gerais & Soluções! Tudo bem?\n\n";
+            message += "Gostaria de pedir um orçamento para atendimento em Presidente Figueiredo e regiões nos seguintes serviços:\n\n";
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item}\n`;
+            });
+
+            if (locationNote) {
+                message += `\nLocal / observações: ${locationNote}\n`;
+            }
+
+            message += "\nFico no aguardo do retorno de vocês. Muito obrigado(a)!";
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
